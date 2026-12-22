@@ -41,9 +41,37 @@ const timerElement = document.getElementById("timer");
 let hasFlippedCard = false;
 let lockBoard = false;
 let firstCard, secondCard;
+let timeLeft = 120; // 2 minutes in seconds
+let timerId = null;
+
+function startTimer() {
+  timerId = setInterval(() => {
+    timeLeft--;
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timerElement.textContent = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+    updateTimer();
+  }, 1000);
+}
+
+function updateTimer() {
+  if (timeLeft <= 0) {
+    setTimeout(() => {
+      alert("Time's up! Game over.");
+      stopTimer();
+    }, 200); // Delay to ensure the last second is displayed
+  }
+}
+
+function stopTimer() {
+  clearInterval(timerId);
+}
 
 function flipCard() {
   if (lockBoard || this.classList.contains("flipped")) return;
+  if (timerId === null) {
+    startTimer();
+  }
 
   this.classList.add("flipped");
 
@@ -60,10 +88,14 @@ function flipCard() {
 }
 
 function revealCounter() {
-  {
-    revealCount++;
-  }
+  revealCount++;
   revealCountElement.textContent = revealCount;
+  if (revealCount === cards.length) {
+    setTimeout(() => {
+      alert("Congratulations! You've matched all cards.");
+    }, 200);
+    stopTimer();
+  }
 }
 
 function checkForMatch() {
