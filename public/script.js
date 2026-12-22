@@ -1,4 +1,39 @@
-const cards = document.querySelectorAll(".card");
+const cards = [
+  { id: 1, name: "rocket", image: "🚀" },
+  { id: 2, name: "pizza", image: "🍕" },
+  { id: 3, name: "cat", image: "🐱" },
+  { id: 4, name: "cactus", image: "🌵" },
+  { id: 5, name: "guitar", image: "🎸" },
+  { id: 6, name: "diamond", image: "💎" },
+];
+
+const duplicatedCards = [...cards, ...cards];
+
+function createCardElements() {
+  for (const card of duplicatedCards) {
+    const cardElement = document.createElement("div");
+    cardElement.classList.add("card");
+    cardElement.dataset.framework = card.name;
+    cardElement.innerHTML = `<div class="card-inner">
+        <div class="card-front">${card.image}</div>
+        <div class="card-back">❓</div>
+      </div>`;
+    document.querySelector(".memory-game").appendChild(cardElement);
+  }
+}
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+shuffleArray(duplicatedCards);
+
+createCardElements();
+
+const cardElements = document.querySelectorAll(".memory-game .card");
 
 let hasFlippedCard = false;
 let lockBoard = false;
@@ -37,14 +72,4 @@ function noMatchCards() {
   }, 1100); //6. Auto flip back
 }
 
-(function shuffle() {
-  //3. Shuffle pairs
-  cards.forEach((card) => {
-    let randomPos = Math.floor(Math.random() * 12);
-    card.style.order = randomPos;
-  });
-})();
-
-cards.forEach((card) => {
-  card.addEventListener("click", flipCard);
-});
+cardElements.forEach((card) => card.addEventListener("click", flipCard));
