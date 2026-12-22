@@ -23,3 +23,4 @@ db.exec(`
 const cards = db.prepare("SELECT * FROM cards").all();
 
 console.table(cards);
+export default db;
