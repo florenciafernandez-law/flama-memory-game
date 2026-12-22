@@ -9,6 +9,13 @@ body {
   background-color: #5f819f;
 }
 
+header {
+  text-align: center;
+  color: #fff;
+  width: 100%;
+  font-size: 2rem;
+}
+
 .memory-game {
   border: 5px solid #830a5f;
   width: 640px;
