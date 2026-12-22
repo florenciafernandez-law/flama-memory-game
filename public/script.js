@@ -35,22 +35,35 @@ createCardElements();
 
 const cardElements = document.querySelectorAll(".memory-game .card");
 
+let revealCount = 0;
+const revealCountElement = document.getElementById("reveal-count");
+const timerElement = document.getElementById("timer");
 let hasFlippedCard = false;
 let lockBoard = false;
 let firstCard, secondCard;
 
 function flipCard() {
-  if (lockBoard) return;
+  if (lockBoard || this.classList.contains("flipped")) return;
 
   this.classList.add("flipped");
+
+  revealCountElement.textContent = revealCount;
   if (!hasFlippedCard) {
     hasFlippedCard = true; //first click
     firstCard = this;
   } else {
     hasFlippedCard = false; //second click
     secondCard = this;
+    revealCountElement.textContent = revealCount;
     checkForMatch();
   }
+}
+
+function revealCounter() {
+  {
+    revealCount++;
+  }
+  revealCountElement.textContent = revealCount;
 }
 
 function checkForMatch() {
@@ -61,6 +74,7 @@ function checkForMatch() {
 function matchCards() {
   firstCard.removeEventListener("click", flipCard);
   secondCard.removeEventListener("click", flipCard);
+  revealCounter();
 }
 
 function noMatchCards() {
