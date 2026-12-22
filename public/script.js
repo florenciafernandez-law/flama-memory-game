@@ -1,14 +1,20 @@
-const cards = [
-  { id: 1, name: "rocket", image: "🚀" },
-  { id: 2, name: "pizza", image: "🍕" },
-  { id: 3, name: "cat", image: "🐱" },
-  { id: 4, name: "cactus", image: "🌵" },
-  { id: 5, name: "guitar", image: "🎸" },
-  { id: 6, name: "diamond", image: "💎" },
-];
+// const cards = [
+//   { id: 1, name: "rocket", image: "🚀" },
+//   { id: 2, name: "pizza", image: "🍕" },
+//   { id: 3, name: "cat", image: "🐱" },
+//   { id: 4, name: "cactus", image: "🌵" },
+//   { id: 5, name: "guitar", image: "🎸" },
+//   { id: 6, name: "diamond", image: "💎" },
+// ];
 
-const duplicatedCards = [...cards, ...cards];
-
+// const duplicatedCards = [...cards, ...cards];
+let cards = [];
+let duplicatedCards = [];
+async function fetchCards() {
+  const response = await fetch("/api/cards");
+  cards = await response.json();
+  duplicatedCards = [...cards, ...cards];
+}
 function createCardElements() {
   for (const card of duplicatedCards) {
     const cardElement = document.createElement("div");
@@ -29,11 +35,11 @@ function shuffleArray(array) {
   }
 }
 
-shuffleArray(duplicatedCards);
+// shuffleArray(duplicatedCards);
 
-createCardElements();
+// createCardElements();
 
-const cardElements = document.querySelectorAll(".memory-game .card");
+// const cardElements = document.querySelectorAll(".memory-game .card");
 
 let revealCount = 0;
 const revealCountElement = document.getElementById("reveal-count");
@@ -118,4 +124,16 @@ function noMatchCards() {
   }, 1100); //6. Auto flip back
 }
 
-cardElements.forEach((card) => card.addEventListener("click", flipCard));
+// cardElements.forEach((card) => card.addEventListener("click", flipCard));
+async function initializeGame() {
+  await fetchCards();
+
+  shuffleArray(duplicatedCards);
+
+  createCardElements();
+
+  const cardElements = document.querySelectorAll(".memory-game .card");
+
+  cardElements.forEach((card) => card.addEventListener("click", flipCard));
+}
+initializeGame();
